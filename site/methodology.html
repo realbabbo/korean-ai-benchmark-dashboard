@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology — SOTA Dashboard Local</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><div class="brand"><div class="logo">M</div><div><h1>Methodology</h1><p>How scores are computed, how models are classified, and how widgets render the data.</p></div></div><div class="actions"><a class="btn" href="index.html">← Dashboard</a><button class="btn" id="themeBtn">Dark</button></div></div></header>
+<main class="app methodology">
+  <div class="card">
+    <h1>Methodology</h1>
+    <p>이 문서는 로컬 재현형 Dashboard가 사용하는 계산 규칙을 설명합니다. 원본 사이트의 핵심 문서 구조를 반영해 Composite Agent Score, Coverage threshold, lower-better 처리, model class, strict attribution policy, Pareto frontier, Edge SLM cost treatment, 14 widget inventory를 정리했습니다.</p>
+  </div>
+  <section class="card"><h2>Composite Agent Score</h2><p>모델 <strong>m</strong>이 벤치마크 집합 <strong>B(m)</strong>에 대해 점수를 갖는다고 할 때, 각 벤치마크는 현재 데이터셋에서의 최고값 기준으로 0–100 범위에 정규화됩니다.</p><div class="formula">For each benchmark b in B(m):
+    max_b = max value reported for b across all models
+    v = m's value on b
+    if b is lower_better:
+        norm_b = (1 − v / max_b) × 100
+    else:
+        norm_b = (v / max_b) × 100
+
+agent_score(m) = mean(norm_b for all b in B(m))
+coverage(m) = |B(m)|</div><div class="callout">lower-is-better 지표, 예컨대 jailbreak attack success rate 또는 prompt injection success rate는 평균 전에 역변환합니다. 최종 점수에서는 항상 higher-is-better가 되도록 통일합니다.</div></section>
+  <section class="card"><h2>Coverage Threshold</h2><p>랭킹, scatter plot, leaderboard에는 최소 3개 이상의 서로 다른 agentic benchmark 점수를 가진 모델만 표시하는 것이 원칙입니다. 이 기준은 단일 벤치마크 cherry-picking으로 생기는 outlier를 줄이기 위한 장치입니다.</p></section>
+  <section class="card"><h2>Model Class Definitions</h2><div class="table-wrap"><table><thead><tr><th>Class</th><th>Definition</th><th>Examples</th></tr></thead><tbody><tr><td>Frontier</td><td>대규모 hosted general-purpose foundation model. API 또는 web chat으로 접근하는 base substrate.</td><td>GPT-5.5, Claude Opus 4.6, Gemini 3 Pro, DeepSeek V4-Pro</td></tr><tr><td>Agent-Product</td><td>base frontier model 위에 tool use, memory, planner, integrated development environment hooks 등을 얹은 제품.</td><td>Claude Code, Codex CLI, Cursor Composer, Devin, Manus</td></tr><tr><td>Edge-SLM</td><td>노트북, 휴대폰, embedded device에서 동작하도록 설계된 small/on-device language model.</td><td>Phi-4-mini-instruct, Gemma 3n, Apple Foundation 3B</td></tr></tbody></table></div></section>
+  <section class="card"><h2>Strict Score Attribution Policy</h2><p>점수는 primary source에서 model name, benchmark name, numeric value가 같은 페이지에 함께 확인될 때만 허용하는 방식을 권장합니다. vendor model card, technical report, arXiv paper, official leaderboard, vendor blog post가 주요 출처입니다.</p></section>
+  <section class="card"><h2>Pareto Frontier Definition</h2><p>Cost vs Performance scatter에서 dashed line은 Pareto-efficient set을 연결합니다. 비용은 낮을수록 좋고 점수는 높을수록 좋습니다.</p><div class="formula">p_i is on the frontier ⇔ no p_j exists with
+    cost_j ≤ cost_i AND score_j ≥ score_i
+    AND (cost_j &lt; cost_i OR score_j &gt; score_i)</div><p>즉, 어떤 모델보다 더 싸면서 동시에 점수가 높거나 같은 모델이 존재한다면 그 모델은 Pareto frontier에서 제외됩니다.</p></section>
+  <section class="card"><h2>Edge SLM Cost Treatment</h2><p>Edge SLM은 API bill이 없는 on-device 추론을 가정하므로 cost simulator에서는 $0/month로 처리합니다. 로그 스케일 scatter에서는 시각화를 위해 $0.01 / 1M output tokens placeholder를 사용합니다.</p></section>
+  <section class="card"><h2>14 Widget Inventory</h2><div class="table-wrap"><table id="agentWidgetTable"></table></div></section>
+</main>
+<script src="js/app.js"></script>
+</body></html>

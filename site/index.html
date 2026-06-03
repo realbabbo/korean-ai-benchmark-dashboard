@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM/Frontier Model's Benchmark & SOTA Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <h1>LLM/Frontier Model's Benchmark & SOTA Dashboard</h1>
+          <p id="lastUpdated">Last updated: — · 0 models · 0 benchmarks · 0 snapshots</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="methodology.html">ⓘ Methodology</a>
+        <button class="btn primary" onclick="go('korean')">🇰🇷 AI의 한국어 성능 벤치마크</button>
+        <a class="btn primary" href="ai_agent_update_latest.html">⚙ AI Agent Report</a>
+        <button class="btn" id="watchBtn">★ Watchlist</button>
+        <button class="btn" id="cmdBtn"><span class="kbd">⌘K</span></button>
+        <button class="btn" id="themeBtn">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <a class="floating-report" href="ai_agent_update_latest.html">⚙ AI Agent Report</a>
+  <main class="app">
+    <section class="hero">
+      <div class="card">
+        <h2>Frontier, Agent, Sovereign, Physical, Medical, AI4S 모델을 한 화면에서 비교</h2>
+        <p>원본 SOTA Dashboard의 정보 구조를 로컬 실행용으로 재현한 정적 웹앱입니다. 인터넷이 없어도 기본 데이터와 차트가 작동하며, 네트워크가 있는 PC에서는 scripts 폴더의 bootstrap 스크립트로 원본 GitHub Pages 브랜치를 그대로 받을 수 있습니다.</p>
+        <div class="metric-grid">
+          <div class="metric"><strong id="modelCount">0</strong><span>Models</span></div>
+          <div class="metric"><strong id="benchmarkCount">0</strong><span>Benchmarks</span></div>
+          <div class="metric"><strong id="snapshotCount">0</strong><span>Snapshots</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Core Methodology</h3>
+        <p>Composite Agent Score는 벤치마크별 최고값 대비 정규화한 뒤 단순 평균을 계산합니다. lower-is-better 지표는 평균 전에 역변환합니다.</p>
+        <div class="formula" style="margin-top:12px">norm_b = v / max_b × 100
+lower_better: norm_b = (1 − v / max_b) × 100
+agent_score(m) = mean(norm_b)</div>
+      </div>
+    </section>
+
+    <nav class="nav" id="tabs"></nav>
+
+    <section class="section active" data-section="overview">
+      <div class="section-title"><div><h2>SOTA Leaderboard</h2><p>Current state-of-the-art holders across every tracked benchmark.</p></div><button class="btn primary" data-jump="leaderboard">Open Leaderboard</button></div>
+      <div class="grid two">
+        <div class="card"><h3>Composite Ranking</h3><canvas id="rankChart"></canvas></div>
+        <div class="card"><h3>Cost vs Quality — Pareto Frontier</h3><canvas id="paretoChart"></canvas></div>
+      </div>
+      <div class="grid three" style="margin-top:18px">
+        <div class="card"><h3>SOTA Highlights — Recent Champions</h3><div id="champions"></div></div>
+        <div class="card"><h3>Recent Changes</h3><div id="changes"></div></div>
+        <div class="card"><h3>Category Radar</h3><canvas class="mini" id="radarChart"></canvas></div>
+      </div>
+      <div class="section-title"><div><h2>All Benchmarks SOTA Overview</h2><p>Top scores across all tracked benchmarks. Each row is one benchmark's best current score.</p></div></div>
+      <div class="card"><div class="table-wrap"><table id="sotaTable"></table></div></div>
+    </section>
+
+    <section class="section" data-section="leaderboard">
+      <div class="section-title"><div><h2>Leaderboard Rankings</h2><p>External leaderboard-style snapshots for local comparison context.</p></div></div>
+      <div class="toolbar">
+        <label class="field">Category <select id="categoryFilter"><option value="all">All Categories</option></select></label>
+        <label class="field">Model Type <select id="typeFilter"><option value="all">All Types</option><option>Proprietary</option><option>Open Weight</option><option>Open Source</option></select></label>
+        <label class="field">Search <input id="searchInput" type="search" placeholder="model, vendor, country"></label>
+      </div>
+      <div class="card"><div class="table-wrap"><table id="leaderboardTable"></table></div></div>
+    </section>
+
+    <section class="section" data-section="trends">
+      <div class="section-title"><div><h2>SOTA Score Trend</h2><p>Benchmark trend simulation based on release dates in the local seed dataset.</p></div></div>
+      <div class="grid two">
+        <div class="card"><h3>Release-Ordered Composite Trend</h3><canvas id="trendChart"></canvas></div>
+        <div class="card"><h3>Cross-Benchmark Correlation</h3><canvas id="heatChart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="section" data-section="timeline">
+      <div class="section-title"><div><h2>6-Month Release Timeline</h2><p>최근 6개월간 모델 출시를 월 단위 컬럼으로 분할한 인포그래픽.</p></div><div><button class="btn" id="csvBtn">⬇ CSV</button></div></div>
+      <div class="timeline" id="timeline"></div>
+      <div class="section-title"><div><h2>Model Release Timeline (Full List)</h2><p>All tracked models ordered by 실제 출시일.</p></div></div>
+      <div class="card"><div class="table-wrap"><table id="timelineTable"></table></div></div>
+    </section>
+
+    <section class="section" data-section="comparison">
+      <div class="section-title"><div><h2>Comparison</h2><p>Select models and benchmarks to build a cross-benchmark matrix.</p></div></div>
+      <div class="toolbar"><button class="btn primary" id="compareBtn">Update</button><button class="btn" id="resetCompareBtn">Reset</button></div>
+      <div class="grid two">
+        <div class="card"><h3>Models</h3><div id="modelChecks"></div></div>
+        <div class="card"><h3>Benchmarks</h3><div id="benchmarkChecks"></div></div>
+      </div>
+      <div class="card" style="margin-top:18px"><div class="table-wrap"><table id="compareTable"></table></div></div>
+    </section>
+
+    <section class="section" data-section="frontier">
+      <div class="section-title"><div><h2>Frontier Model Comparison — Core Benchmarks from System Cards</h2><p>PDF System Card, Model Card, 논문에서 공통적으로 사용하는 핵심 벤치마크로 최신 frontier 모델 비교.</p></div></div>
+      <div class="grid two"><div class="card"><h3>Frontier Heatmap</h3><div class="table-wrap"><table id="frontierTable"></table></div></div><div class="card"><h3>Cost vs Quality</h3><canvas id="frontierChart"></canvas></div></div>
+      <div class="card" style="margin-top:18px"><h3>Core Benchmarks 선정 기준</h3><p>2개 이상 문서에 공통 사용된 벤치마크와 frontier 런칭 블로그 비교표에 등장하는 벤치마크를 우선적으로 묶어 비교합니다.</p></div>
+    </section>
+
+    <section class="section" data-section="cyber"><div class="section-title"><div><h2>Cyber & Coding Performance Suites</h2><p>Cybersecurity Attack, Cyber Defense, Coding, Agent 영역 전체 벤치마크 점수.</p></div></div><div class="grid two"><div class="card"><h3>Cybersecurity Attack Capabilities</h3><canvas id="cyberChart"></canvas></div><div class="card"><h3>Coding Capabilities</h3><div class="table-wrap"><table id="codingTable"></table></div></div></div></section>
+    <section class="section" data-section="sovereign"><div class="section-title"><div><h2>Sovereign AI — 새 frontier 경쟁의 axis</h2><p>언어 적응, 의료 시스템 통합, 정부 정책 정합을 별도 축으로 비교합니다.</p></div></div><div class="grid two"><div class="card"><h3>국가별 Best-of-Fleet</h3><canvas id="sovereignChart"></canvas></div><div class="card"><h3>Cross-Region Heatmap</h3><div class="table-wrap"><table id="sovereignTable"></table></div></div></div></section>
+    <section class="section" data-section="physical"><div class="section-title"><div><h2>Physical AI — World Models, Robotics, Manufacturing</h2><p>World Foundation Models, Vision-Language-Action policies, Industrial Robotics, Manufacturing Foundation Models.</p></div></div><div class="card"><h3>Physical AI 메뉴 정의</h3><p>Frontier LLM이 측정하지 못하는 embodied intelligence를 별도 추적하는 영역입니다. 이 로컬 버전은 구조 재현을 위한 placeholder 패널을 제공합니다.</p></div></section>
+    <section class="section" data-section="medical"><div class="section-title"><div><h2>Medical AI — Clinical, Biomedical, Imaging FMs</h2><p>의료 특화 모델을 비교하는 전용 화면입니다.</p></div></div><div class="grid two"><div class="card"><h3>Medical AI Benchmarks</h3><p>Clinical Workflow, Medical Licensing, Regional Medical, Imaging Segmentation, Biomedical NLP Encoders 등 7개 sub-suite 구조를 재현했습니다.</p></div><div class="card"><h3>Medical AI Release Timeline</h3><canvas id="medicalChart"></canvas></div></div></section>
+    <section class="section" data-section="ai4s"><div class="section-title"><div><h2>AI for Science (AI4S)</h2><p>수학, 화학, 천문학, 물리, 지구, 생물, co-scientist, 다학문 종합.</p></div></div><div class="card"><div class="table-wrap"><table id="ai4sTable"></table></div></div></section>
+
+
+    <section class="section" data-section="korean">
+      <div class="section-title"><div><h2>AI의 한국어 성능 벤치마크</h2><p>한국어 이해, 추론, 생성, 지시 이행, 장문 맥락, RAG, 안전성 중심의 전용 운영 화면입니다.</p></div><button class="btn primary" onclick="location.href='ai_agent_update_latest.html'">AI Agent Report</button></div>
+      <div class="callout" id="koreanPolicyText">검증 가능한 출처가 있는 점수만 운영 데이터로 반영합니다.</div>
+      <div class="metric-grid">
+        <div class="metric"><strong id="kModelCount">0</strong><span>Tracked Models</span></div>
+        <div class="metric"><strong id="kBenchmarkCount">0</strong><span>Korean Benchmarks</span></div>
+        <div class="metric"><strong id="kTopModel">—</strong><span>Current Top Model</span></div>
+        <div class="metric"><strong id="kUpdateBasis">06:00 KST</strong><span>Update Basis Time</span></div>
+      </div>
+      <div class="grid two" style="margin-top:18px">
+        <div class="card"><h3>한국어 종합 순위</h3><canvas id="koreanLeaderboardChart"></canvas></div>
+        <div class="card"><h3>상위 모델 한국어 역량 Radar</h3><canvas id="koreanRadarChart"></canvas></div>
+      </div>
+      <div class="section-title"><div><h2>한국어 모델 리더보드</h2><p>현재 값은 로컬 seed 데이터입니다. 운영용 점수는 verified_scores.csv에 출처와 근거를 넣어 반영합니다.</p></div></div>
+      <div class="card"><div class="table-wrap"><table id="koreanLeaderboardTable"></table></div></div>
+      <div class="grid two" style="margin-top:18px">
+        <div class="card"><h3>벤치마크 체계</h3><div class="table-wrap"><table id="koreanBenchmarkTable"></table></div></div>
+        <div class="card"><h3>영역별 현재 최고 모델</h3><div class="table-wrap"><table id="koreanDomainTable"></table></div></div>
+      </div>
+      <div class="card" style="margin-top:18px"><h3>데이터 수집형 AI Agent 운영 절차</h3><div class="table-wrap"><table id="koreanSourcePolicyTable"></table></div></div>
+    </section>
+
+    <section class="section" data-section="agent"><div class="section-title"><div><h2>Agent Capabilities</h2><p>14 named widgets and composite score methodology.</p></div></div><div class="grid two"><div class="card"><h3>Agent Widget Inventory</h3><div class="table-wrap"><table id="agentWidgetTable"></table></div></div><div class="card"><h3>Build Your Agent Wizard</h3><p>Choose required capabilities to get model recommendations.</p><div class="palette" id="capabilityPalette"></div><button class="btn primary" id="recommendBtn">Recommend</button><div id="recommendResult" style="margin-top:14px"></div></div></div></section>
+    <section class="section" data-section="image"><div class="section-title"><div><h2>Image Generation Arena</h2><p>Text-to-image, Image-edit, Image-to-WebDev arenas.</p></div></div><div class="card"><p>이 패널은 원본 사이트의 카테고리 구조를 재현하기 위한 로컬 placeholder입니다. 실제 live arena 데이터는 원본 브랜치 동기화 후 연결하십시오.</p></div></section>
+    <section class="section" data-section="video"><div class="section-title"><div><h2>Video Generation Arena</h2><p>Text-to-video, Image-to-video, Video-edit arenas.</p></div></div><div class="card"><p>이 패널은 원본 사이트의 카테고리 구조를 재현하기 위한 로컬 placeholder입니다.</p></div></section>
+    <section class="section" data-section="explorer"><div class="section-title"><div><h2>Model Explorer — Compare 2 to 10 models</h2><p>모델 상세 정보와 공유 벤치마크 matrix를 탐색합니다.</p></div></div><div class="card"><div id="explorerCards" class="grid three"></div></div></section>
+    <section class="section" data-section="resources"><div class="section-title"><div><h2>Data Sources & References</h2><p>PDF Documents, Leaderboard & Benchmark Sites.</p></div></div><div class="card"><p>원본 사이트는 각 score 셀에서 검증 소스 모달을 열도록 설계되어 있습니다. 로컬 scaffold는 구조와 인터랙션을 먼저 제공하며, 정확 원본 데이터는 bootstrap-original 스크립트로 동기화하십시오.</p><a class="btn primary" href="https://github.com/hollobit/SOTA" target="_blank" rel="noreferrer">Open original GitHub repository</a></div></section>
+    <section class="section" data-section="changelog"><div class="section-title"><div><h2>Cyber LLM Benchmark Dashboard — Changelog</h2><p>Local build changelog.</p></div></div><div class="card" id="changelog"></div></section>
+
+    <div class="footer">Local reproduction scaffold. Code in this package is newly generated for local use; scripts can fetch the public MIT-licensed source branch when run on a networked PC.</div>
+  </main>
+
+  <div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><h3 id="modalTitle">Details</h3><button class="btn" id="modalClose">×</button></div><div id="modalBody"></div></div></div>
+  <div class="palette-modal" id="cmdModal"><div class="dialog"><div class="dialog-head"><h3>Command Palette</h3><button class="btn" id="cmdClose">×</button></div><input class="command-input" id="cmdInput" placeholder="Type a section name, model, or benchmark"><div class="command-list" id="cmdList"></div></div></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

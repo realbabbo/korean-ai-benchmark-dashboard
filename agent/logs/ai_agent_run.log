@@ -1,0 +1,12 @@
+[2026-06-02 17:09:19 KST] ==== SOTA AI Agent run started ====
+[2026-06-02 17:09:19 KST] Dashboard backup created: /mnt/data/sota_local_ai_agent_6am_kst/agent/backups/dashboard-data_20260602_170919_KST.json
+[2026-06-02 17:09:19 KST] Collecting from source=upstream_sota_dashboard_json, type=dashboard_json_probe
+[2026-06-02 17:09:19 KST] Probe URL failed: https://hollobit.github.io/SOTA/data/dashboard-data.json: <urlopen error [Errno -3] Temporary failure in name resolution>
+[2026-06-02 17:09:24 KST] Probe URL failed: https://hollobit.github.io/SOTA/data/scores.json: <urlopen error [Errno -3] Temporary failure in name resolution>
+[2026-06-02 17:09:24 KST] Probe URL failed: https://raw.githubusercontent.com/hollobit/SOTA/gh-pages/data/dashboard-data.json: <urlopen error [Errno -3] Temporary failure in name resolution>
+[2026-06-02 17:09:29 KST] Probe URL failed: https://raw.githubusercontent.com/hollobit/SOTA/gh-pages/data/scores.json: <urlopen error [Errno -3] Temporary failure in name resolution>
+[2026-06-02 17:09:29 KST] Probe URL failed: https://raw.githubusercontent.com/hollobit/SOTA/main/data/dashboard-data.json: <urlopen error [Errno -3] Temporary failure in name resolution>
+[2026-06-02 17:09:34 KST] Probe URL failed: https://raw.githubusercontent.com/hollobit/SOTA/main/data/scores.json: <urlopen error [Errno -3] Temporary failure in name resolution>
+[2026-06-02 17:09:34 KST] Collecting from source=manual_verified_csv, type=local_csv
+[2026-06-02 17:09:34 KST] Candidates=0, accepted=0, rejected=0, changes=0
+[2026-06-02 17:09:34 KST] ==== SOTA AI Agent run finished ====

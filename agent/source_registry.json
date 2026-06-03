@@ -1,0 +1,35 @@
+{
+  "update_reference_time": {
+    "time": "06:00",
+    "timezone": "Korea Standard Time",
+    "label": "KST 06:00"
+  },
+  "primary_public_source": {
+    "repository": "https://github.com/hollobit/SOTA",
+    "branch": "gh-pages",
+    "pages_url": "https://hollobit.github.io/SOTA/",
+    "methodology_url": "https://hollobit.github.io/SOTA/methodology.html"
+  },
+  "update_policy": {
+    "mode": "public_source_update",
+    "backup_before_update": true,
+    "write_logs": true,
+    "write_html_report": true,
+    "do_not_invent_scores": true,
+    "score_changes_require_source_evidence": true
+  },
+  "future_agent_sources": [
+    {
+      "name": "Official model release pages",
+      "status": "reserved_for_next_phase"
+    },
+    {
+      "name": "Official benchmark leaderboards",
+      "status": "reserved_for_next_phase"
+    },
+    {
+      "name": "Model technical reports and papers",
+      "status": "reserved_for_next_phase"
+    }
+  ]
+}

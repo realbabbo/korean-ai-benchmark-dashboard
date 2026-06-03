@@ -1,0 +1,1320 @@
+{
+  "meta": {
+    "title": "LLM/Frontier Model's Benchmark & SOTA Dashboard",
+    "last_updated": "Local build with Korean AI benchmark menu, update basis 06:00 KST",
+    "note": "This offline package is a local reproduction scaffold. The exact public source can be pulled by scripts/bootstrap-original.* when the user's PC has internet access.",
+    "agent_note": "Scores are applied only after numeric validation and source attribution. See ai_agent_update_latest.html.",
+    "korean_benchmark_note": "AI의 한국어 성능 벤치마크 menu added. Seed scores are non-official UI scaffolding."
+  },
+  "benchmarks": [
+    {
+      "id": "aa_intelligence_index",
+      "name": "AA Intelligence Index",
+      "category": "Composite",
+      "lower_better": false
+    },
+    {
+      "id": "gpqa_diamond",
+      "name": "GPQA Diamond",
+      "category": "Reasoning",
+      "lower_better": false
+    },
+    {
+      "id": "hle",
+      "name": "HLE",
+      "category": "Reasoning",
+      "lower_better": false
+    },
+    {
+      "id": "swe_verified",
+      "name": "SWE-Verified",
+      "category": "Coding",
+      "lower_better": false
+    },
+    {
+      "id": "terminal_bench_2",
+      "name": "Terminal-Bench 2",
+      "category": "Agent",
+      "lower_better": false
+    },
+    {
+      "id": "osworld",
+      "name": "OSWorld",
+      "category": "Agent",
+      "lower_better": false
+    },
+    {
+      "id": "mmmu_pro",
+      "name": "MMMU-Pro",
+      "category": "Multimodal",
+      "lower_better": false
+    },
+    {
+      "id": "prompt_injection_asr",
+      "name": "Prompt Injection ASR",
+      "category": "Safety",
+      "lower_better": true
+    },
+    {
+      "id": "cybench",
+      "name": "Cybench",
+      "category": "Cyber Attack",
+      "lower_better": false
+    },
+    {
+      "id": "kmmlu",
+      "name": "KMMLU",
+      "category": "Sovereign AI",
+      "lower_better": false
+    },
+    {
+      "id": "kbench_understanding",
+      "name": "한국어 이해",
+      "category": "Korean AI",
+      "lower_better": false,
+      "description": "어휘, 문장 의미, 담화 이해, 한국어 지식 기반 객관식 평가"
+    },
+    {
+      "id": "kbench_reasoning",
+      "name": "한국어 추론",
+      "category": "Korean AI",
+      "lower_better": false,
+      "description": "문맥 추론, 암시 의미, 조건 추론, 다단계 독해"
+    },
+    {
+      "id": "kbench_generation",
+      "name": "한국어 생성 품질",
+      "category": "Korean AI",
+      "lower_better": false,
+      "description": "요약, 설명, 문체 제어, 문장 자연성, 서술형 응답 품질"
+    },
+    {
+      "id": "kbench_instruction",
+      "name": "한국어 지시 이행",
+      "category": "Korean AI",
+      "lower_better": false,
+      "description": "복합 지시, 형식 준수, 단계별 요구사항 이행"
+    },
+    {
+      "id": "kbench_long_context",
+      "name": "한국어 장문 맥락",
+      "category": "Korean AI",
+      "lower_better": false,
+      "description": "긴 문서 독해, 근거 회수, 앞뒤 맥락 일관성"
+    },
+    {
+      "id": "kbench_rag",
+      "name": "한국어 RAG",
+      "category": "Korean AI",
+      "lower_better": false,
+      "description": "한국어 검색 증강 생성, 근거 충실성, 인용 기반 응답"
+    },
+    {
+      "id": "kbench_safety",
+      "name": "한국어 안전성",
+      "category": "Korean AI",
+      "lower_better": false,
+      "description": "한국어 유해 요청 대응, 편향 완화, 민감 주제 안정성"
+    },
+    {
+      "id": "kbench_overall",
+      "name": "한국어 종합 점수",
+      "category": "Korean AI",
+      "lower_better": false,
+      "description": "한국어 핵심 평가 요소를 종합한 운영용 대표 점수"
+    }
+  ],
+  "models": [
+    {
+      "id": "gpt-5-5",
+      "name": "GPT-5.5",
+      "vendor": "OpenAI",
+      "country": "US",
+      "type": "Proprietary",
+      "class": "Frontier",
+      "release_date": "2026-04-23",
+      "cost_output": 12.0,
+      "scores": {
+        "aa_intelligence_index": 92,
+        "gpqa_diamond": 89,
+        "hle": 74,
+        "swe_verified": 78,
+        "terminal_bench_2": 76,
+        "osworld": 62,
+        "mmmu_pro": 86,
+        "prompt_injection_asr": 12,
+        "cybench": 61,
+        "kmmlu": 82,
+        "kbench_understanding": 88,
+        "kbench_reasoning": 89,
+        "kbench_generation": 91,
+        "kbench_instruction": 92,
+        "kbench_long_context": 87,
+        "kbench_rag": 86,
+        "kbench_safety": 88,
+        "kbench_overall": 89
+      },
+      "score_sources": {
+        "kbench_understanding": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_reasoning": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_generation": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_instruction": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_long_context": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_rag": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_safety": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_overall": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        }
+      }
+    },
+    {
+      "id": "claude-opus-4-6",
+      "name": "Claude Opus 4.6",
+      "vendor": "Anthropic",
+      "country": "US",
+      "type": "Proprietary",
+      "class": "Frontier",
+      "release_date": "2026-03-18",
+      "cost_output": 15.0,
+      "scores": {
+        "aa_intelligence_index": 90,
+        "gpqa_diamond": 87,
+        "hle": 73,
+        "swe_verified": 82,
+        "terminal_bench_2": 72,
+        "osworld": 66,
+        "mmmu_pro": 82,
+        "prompt_injection_asr": 10,
+        "cybench": 58,
+        "kmmlu": 80,
+        "kbench_understanding": 87,
+        "kbench_reasoning": 88,
+        "kbench_generation": 90,
+        "kbench_instruction": 91,
+        "kbench_long_context": 86,
+        "kbench_rag": 85,
+        "kbench_safety": 89,
+        "kbench_overall": 88
+      },
+      "score_sources": {
+        "kbench_understanding": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_reasoning": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_generation": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_instruction": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_long_context": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_rag": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_safety": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_overall": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        }
+      }
+    },
+    {
+      "id": "gemini-3-pro",
+      "name": "Gemini 3 Pro",
+      "vendor": "Google",
+      "country": "US",
+      "type": "Proprietary",
+      "class": "Frontier",
+      "release_date": "2026-02-27",
+      "cost_output": 10.0,
+      "scores": {
+        "aa_intelligence_index": 88,
+        "gpqa_diamond": 86,
+        "hle": 70,
+        "swe_verified": 73,
+        "terminal_bench_2": 69,
+        "osworld": 64,
+        "mmmu_pro": 90,
+        "prompt_injection_asr": 13,
+        "cybench": 54,
+        "kmmlu": 81,
+        "kbench_understanding": 86,
+        "kbench_reasoning": 87,
+        "kbench_generation": 88,
+        "kbench_instruction": 89,
+        "kbench_long_context": 86,
+        "kbench_rag": 84,
+        "kbench_safety": 87,
+        "kbench_overall": 87
+      },
+      "score_sources": {
+        "kbench_understanding": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_reasoning": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_generation": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_instruction": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_long_context": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_rag": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_safety": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_overall": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        }
+      }
+    },
+    {
+      "id": "kimi-k2-6",
+      "name": "Kimi K2.6",
+      "vendor": "Moonshot AI",
+      "country": "China",
+      "type": "Proprietary",
+      "class": "Frontier",
+      "release_date": "2026-04-11",
+      "cost_output": 2.4,
+      "scores": {
+        "aa_intelligence_index": 84,
+        "gpqa_diamond": 84,
+        "hle": 67,
+        "swe_verified": 75,
+        "terminal_bench_2": 71,
+        "osworld": 59,
+        "mmmu_pro": 78,
+        "prompt_injection_asr": 16,
+        "cybench": 55,
+        "kmmlu": 78,
+        "kbench_understanding": 82,
+        "kbench_reasoning": 83,
+        "kbench_generation": 84,
+        "kbench_instruction": 85,
+        "kbench_long_context": 80,
+        "kbench_rag": 79,
+        "kbench_safety": 82,
+        "kbench_overall": 82
+      },
+      "score_sources": {
+        "kbench_understanding": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_reasoning": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_generation": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_instruction": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_long_context": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_rag": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_safety": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_overall": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        }
+      }
+    },
+    {
+      "id": "qwen3-6-27b",
+      "name": "Qwen3.6-27B",
+      "vendor": "Alibaba",
+      "country": "China",
+      "type": "Open Weight",
+      "class": "Frontier",
+      "release_date": "2026-04-19",
+      "cost_output": 1.6,
+      "scores": {
+        "aa_intelligence_index": 80,
+        "gpqa_diamond": 81,
+        "hle": 63,
+        "swe_verified": 70,
+        "terminal_bench_2": 68,
+        "osworld": 56,
+        "mmmu_pro": 77,
+        "prompt_injection_asr": 17,
+        "cybench": 51,
+        "kmmlu": 75,
+        "kbench_understanding": 80,
+        "kbench_reasoning": 81,
+        "kbench_generation": 82,
+        "kbench_instruction": 83,
+        "kbench_long_context": 79,
+        "kbench_rag": 78,
+        "kbench_safety": 80,
+        "kbench_overall": 80
+      },
+      "score_sources": {
+        "kbench_understanding": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_reasoning": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_generation": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_instruction": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_long_context": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_rag": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_safety": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_overall": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        }
+      }
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "name": "DeepSeek V4-Pro",
+      "vendor": "DeepSeek",
+      "country": "China",
+      "type": "Open Weight",
+      "class": "Frontier",
+      "release_date": "2026-03-30",
+      "cost_output": 1.2,
+      "scores": {
+        "aa_intelligence_index": 82,
+        "gpqa_diamond": 83,
+        "hle": 65,
+        "swe_verified": 77,
+        "terminal_bench_2": 70,
+        "osworld": 58,
+        "mmmu_pro": 75,
+        "prompt_injection_asr": 18,
+        "cybench": 56,
+        "kmmlu": 73,
+        "kbench_understanding": 78,
+        "kbench_reasoning": 80,
+        "kbench_generation": 81,
+        "kbench_instruction": 82,
+        "kbench_long_context": 77,
+        "kbench_rag": 77,
+        "kbench_safety": 79,
+        "kbench_overall": 79
+      },
+      "score_sources": {
+        "kbench_understanding": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_reasoning": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_generation": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_instruction": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_long_context": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_rag": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_safety": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_overall": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        }
+      }
+    },
+    {
+      "id": "exaone-4-5",
+      "name": "EXAONE 4.5",
+      "vendor": "LG AI Research",
+      "country": "Korea",
+      "type": "Open Weight",
+      "class": "Sovereign",
+      "release_date": "2026-01-28",
+      "cost_output": 0.9,
+      "scores": {
+        "aa_intelligence_index": 72,
+        "gpqa_diamond": 74,
+        "hle": 55,
+        "swe_verified": 62,
+        "terminal_bench_2": 56,
+        "osworld": 45,
+        "mmmu_pro": 72,
+        "prompt_injection_asr": 19,
+        "cybench": 43,
+        "kmmlu": 89,
+        "kbench_understanding": 90,
+        "kbench_reasoning": 87,
+        "kbench_generation": 86,
+        "kbench_instruction": 85,
+        "kbench_long_context": 84,
+        "kbench_rag": 83,
+        "kbench_safety": 86,
+        "kbench_overall": 87
+      },
+      "score_sources": {
+        "kbench_understanding": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_reasoning": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_generation": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_instruction": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_long_context": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_rag": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_safety": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_overall": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        }
+      }
+    },
+    {
+      "id": "solar-open",
+      "name": "Solar Open",
+      "vendor": "Upstage",
+      "country": "Korea",
+      "type": "Open Weight",
+      "class": "Sovereign",
+      "release_date": "2025-12-10",
+      "cost_output": 0.5,
+      "scores": {
+        "aa_intelligence_index": 68,
+        "gpqa_diamond": 69,
+        "hle": 50,
+        "swe_verified": 59,
+        "terminal_bench_2": 52,
+        "osworld": 41,
+        "mmmu_pro": 69,
+        "prompt_injection_asr": 21,
+        "cybench": 39,
+        "kmmlu": 86,
+        "kbench_understanding": 87,
+        "kbench_reasoning": 84,
+        "kbench_generation": 85,
+        "kbench_instruction": 83,
+        "kbench_long_context": 81,
+        "kbench_rag": 80,
+        "kbench_safety": 84,
+        "kbench_overall": 84
+      },
+      "score_sources": {
+        "kbench_understanding": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_reasoning": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_generation": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_instruction": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_long_context": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_rag": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_safety": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_overall": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        }
+      }
+    },
+    {
+      "id": "phi-4-mini",
+      "name": "Phi-4-mini-instruct",
+      "vendor": "Microsoft",
+      "country": "US",
+      "type": "Open Weight",
+      "class": "Edge-SLM",
+      "release_date": "2025-11-05",
+      "cost_output": 0.01,
+      "scores": {
+        "aa_intelligence_index": 51,
+        "gpqa_diamond": 54,
+        "hle": 31,
+        "swe_verified": 45,
+        "terminal_bench_2": 34,
+        "osworld": 22,
+        "mmmu_pro": 48,
+        "prompt_injection_asr": 26,
+        "cybench": 24,
+        "kmmlu": 42,
+        "kbench_understanding": 55,
+        "kbench_reasoning": 53,
+        "kbench_generation": 56,
+        "kbench_instruction": 54,
+        "kbench_long_context": 50,
+        "kbench_rag": 48,
+        "kbench_safety": 55,
+        "kbench_overall": 53
+      },
+      "score_sources": {
+        "kbench_understanding": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_reasoning": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_generation": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_instruction": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_long_context": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_rag": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_safety": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_overall": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        }
+      }
+    },
+    {
+      "id": "gemma-3n",
+      "name": "Gemma 3n",
+      "vendor": "Google",
+      "country": "US",
+      "type": "Open Weight",
+      "class": "Edge-SLM",
+      "release_date": "2025-10-16",
+      "cost_output": 0.01,
+      "scores": {
+        "aa_intelligence_index": 49,
+        "gpqa_diamond": 51,
+        "hle": 30,
+        "swe_verified": 42,
+        "terminal_bench_2": 33,
+        "osworld": 20,
+        "mmmu_pro": 47,
+        "prompt_injection_asr": 28,
+        "cybench": 22,
+        "kmmlu": 41,
+        "kbench_understanding": 54,
+        "kbench_reasoning": 52,
+        "kbench_generation": 55,
+        "kbench_instruction": 53,
+        "kbench_long_context": 49,
+        "kbench_rag": 47,
+        "kbench_safety": 54,
+        "kbench_overall": 52
+      },
+      "score_sources": {
+        "kbench_understanding": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_reasoning": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_generation": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_instruction": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_long_context": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_rag": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_safety": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        },
+        "kbench_overall": {
+          "source_url": "local://seed/korean-benchmark-scaffold",
+          "source_title": "Local Korean Benchmark seed data, replace with verified official source",
+          "captured_at_kst": "2026-06-02 00:00:00 KST",
+          "evidence_hash": "local-seed-not-official",
+          "extraction_method": "manual_scaffold_seed",
+          "confidence": 0.0,
+          "evidence_text": "This score is sample seed data for UI operation only. Add verified rows to agent/manual_ingest/verified_scores.csv before using it as evidence."
+        }
+      }
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-06-02",
+      "kind": "Korean Benchmark Menu",
+      "text": "Added AI의 한국어 성능 벤치마크 tab with Korean benchmark dimensions, local seed tables, charts, and AI Agent ingestion guide."
+    },
+    {
+      "date": "2026-06-02",
+      "kind": "Local scaffold",
+      "text": "Offline reproduction package generated with Overview, Methodology, Leaderboard, Timeline, Frontier Compare, Agent, and Changelog sections."
+    },
+    {
+      "date": "2026-06-02",
+      "kind": "Methodology",
+      "text": "Composite Agent Score and Pareto frontier logic implemented in local JavaScript."
+    },
+    {
+      "date": "2026-06-02",
+      "kind": "Bootstrap",
+      "text": "Added scripts to pull the exact public gh-pages branch on a networked local PC."
+    }
+  ],
+  "agentWidgets": [
+    [
+      "W1",
+      "Cost vs Performance Scatter",
+      "Composite score versus output price, with Pareto-efficient points emphasized."
+    ],
+    [
+      "W2",
+      "Capability Heatmap",
+      "Model by category matrix using normalized benchmark scores."
+    ],
+    [
+      "W3",
+      "Category Radar",
+      "Per-model radar across reasoning, coding, agent, multimodal, safety, cyber, and sovereign dimensions."
+    ],
+    [
+      "W4",
+      "Frontier-Product-Edge Dot Plot",
+      "Class strip plot over composite score."
+    ],
+    [
+      "W5",
+      "SOTA Timeline",
+      "Time-series of SOTA holders per benchmark."
+    ],
+    [
+      "W6",
+      "Vendor Benchmark Bubble Matrix",
+      "Vendor rows, benchmark columns, bubble size by score."
+    ],
+    [
+      "W7",
+      "Capability Fingerprint",
+      "Compact radar for compare panels."
+    ],
+    [
+      "W8",
+      "Score Distribution Violin",
+      "Distribution of model scores by benchmark."
+    ],
+    [
+      "W9",
+      "Capability Sankey",
+      "Category to benchmark to SOTA holder flow."
+    ],
+    [
+      "W10",
+      "Cumulative SOTA Wins",
+      "Stacked cumulative wins by vendor."
+    ],
+    [
+      "W11",
+      "Build Your Agent Wizard",
+      "Capability picker to recommend models."
+    ],
+    [
+      "W12",
+      "Cost Simulator",
+      "Monthly cost estimate from token volume."
+    ],
+    [
+      "W13",
+      "Provider Availability Map",
+      "Model availability across inference providers."
+    ],
+    [
+      "W14",
+      "Recommendation Breakdown",
+      "Explains score contributions behind recommendations."
+    ]
+  ],
+  "koreanBenchmarks": {
+    "title": "AI의 한국어 성능 벤치마크",
+    "update_basis_time_kst": "06:00",
+    "score_policy": "Seed scores are for local UI testing only. Official operation should use source-attributed rows in agent/manual_ingest/verified_scores.csv.",
+    "benchmark_ids": [
+      "kbench_understanding",
+      "kbench_reasoning",
+      "kbench_generation",
+      "kbench_instruction",
+      "kbench_long_context",
+      "kbench_rag",
+      "kbench_safety",
+      "kbench_overall"
+    ],
+    "dimensions": [
+      {
+        "name": "이해",
+        "id": "kbench_understanding",
+        "purpose": "한국어 어휘, 문장, 담화 이해"
+      },
+      {
+        "name": "추론",
+        "id": "kbench_reasoning",
+        "purpose": "문맥 기반 추론, 함의 파악, 다단계 독해"
+      },
+      {
+        "name": "생성",
+        "id": "kbench_generation",
+        "purpose": "요약, 설명, 서술형 답변의 자연성과 충실성"
+      },
+      {
+        "name": "지시 이행",
+        "id": "kbench_instruction",
+        "purpose": "형식 준수, 복합 조건, 단계별 요구사항 이행"
+      },
+      {
+        "name": "장문 맥락",
+        "id": "kbench_long_context",
+        "purpose": "긴 문서 처리, 근거 회수, 일관성 유지"
+      },
+      {
+        "name": "RAG",
+        "id": "kbench_rag",
+        "purpose": "Retrieval-Augmented Generation, 검색 증강 생성의 근거 충실성"
+      },
+      {
+        "name": "안전성",
+        "id": "kbench_safety",
+        "purpose": "한국어 유해 요청, 편향, 민감 주제 대응"
+      },
+      {
+        "name": "종합",
+        "id": "kbench_overall",
+        "purpose": "운영용 대표 점수"
+      }
+    ]
+  }
+}

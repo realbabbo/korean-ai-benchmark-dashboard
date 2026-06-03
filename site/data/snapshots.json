@@ -1,0 +1,62 @@
+{
+  "snapshots": [
+    {
+      "captured_at_kst": "2026-06-02 17:09:34 KST",
+      "update_basis_time_kst": "06:00",
+      "model_count": 10,
+      "benchmark_count": 10,
+      "top_models_by_mean_raw_score": [
+        {
+          "model_id": "gpt-5-5",
+          "model_name": "GPT-5.5",
+          "mean_raw_score": 71.2
+        },
+        {
+          "model_id": "claude-opus-4-6",
+          "model_name": "Claude Opus 4.6",
+          "mean_raw_score": 70.0
+        },
+        {
+          "model_id": "gemini-3-pro",
+          "model_name": "Gemini 3 Pro",
+          "mean_raw_score": 68.8
+        },
+        {
+          "model_id": "kimi-k2-6",
+          "model_name": "Kimi K2.6",
+          "mean_raw_score": 66.7
+        },
+        {
+          "model_id": "deepseek-v4-pro",
+          "model_name": "DeepSeek V4-Pro",
+          "mean_raw_score": 65.7
+        },
+        {
+          "model_id": "qwen3-6-27b",
+          "model_name": "Qwen3.6-27B",
+          "mean_raw_score": 63.8
+        },
+        {
+          "model_id": "exaone-4-5",
+          "model_name": "EXAONE 4.5",
+          "mean_raw_score": 58.7
+        },
+        {
+          "model_id": "solar-open",
+          "model_name": "Solar Open",
+          "mean_raw_score": 55.4
+        },
+        {
+          "model_id": "phi-4-mini",
+          "model_name": "Phi-4-mini-instruct",
+          "mean_raw_score": 37.7
+        },
+        {
+          "model_id": "gemma-3n",
+          "model_name": "Gemma 3n",
+          "mean_raw_score": 36.3
+        }
+      ]
+    }
+  ]
+}

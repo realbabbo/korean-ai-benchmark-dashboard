@@ -1,0 +1,26 @@
+SOTA Local Dashboard + AI Agent 실행 순서
+
+1. ZIP 파일 압축 해제
+2. Python 설치 확인
+   PowerShell 또는 명령 프롬프트에서:
+   python --version
+
+3. 사이트 실행
+   START_HERE_WINDOWS.bat 더블클릭
+
+4. AI Agent 즉시 실행
+   UPDATE_NOW_AI_AGENT.bat 더블클릭
+
+5. 매일 오전 6시 KST 업데이트 기준 시간 등록
+   INSTALL_DAILY_UPDATE_6AM_KST.bat 더블클릭
+
+6. 예약 상태 확인
+   CHECK_DAILY_UPDATE_STATUS.bat 더블클릭
+
+7. 최신 보고서 확인
+   OPEN_LATEST_AI_AGENT_REPORT.bat 더블클릭
+
+주의:
+- ZIP 내부에서 바로 실행하지 말고 반드시 압축을 푼 뒤 실행하세요.
+- Python 설치 시 Add python.exe to PATH를 체크해야 합니다.
+- 오전 6시에 PC가 꺼져 있으면 켜진 뒤 가능한 시점에 실행됩니다.

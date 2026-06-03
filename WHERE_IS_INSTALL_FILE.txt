@@ -1,0 +1,9 @@
+INSTALL_DAILY_UPDATE_6AM_KST.bat is in the top-level folder of this package.
+If you cannot see it, you are probably inside the site folder or Windows Explorer is hiding extensions.
+Use 02_INSTALL_DAILY_UPDATE_6AM_KST.bat instead. It does the same thing.
+
+Recommended order after reboot:
+1) 01_START_SITE_8080.bat
+2) 02_INSTALL_DAILY_UPDATE_6AM_KST.bat
+3) 03_UPDATE_NOW_AI_AGENT.bat
+4) 05_OPEN_AI_AGENT_REPORT.bat

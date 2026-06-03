@@ -1,0 +1,7 @@
+# model_name,vendor,benchmark_id,benchmark_name,score,lower_better,source_url,source_title,evidence_text,release_date,model_class,country,cost_output,auto_apply
+# Example row below is intentionally commented out. Copy it to a new line and remove the leading # after verifying the source.
+# Example Model,Example Vendor,gpqa_diamond,GPQA Diamond,88.5,false,https://example.org/result,Official result page,"Official page reports GPQA Diamond 88.5",2026-06-01,Frontier,US,10.00,true
+
+# Korean benchmark example rows. Remove # only after verifying source_url and evidence_text.
+# EXAONE 4.5,LG AI Research,kbench_generation,한국어 생성 품질,86,false,https://example.org/korean-result,Official Korean benchmark result,"Official page reports Korean generation score 86",2026-06-01,Sovereign,Korea,0.90,true
+# Solar Open,Upstage,kbench_instruction,한국어 지시 이행,83,false,https://example.org/korean-result,Official Korean benchmark result,"Official page reports Korean instruction following score 83",2026-06-01,Sovereign,Korea,0.50,true

@@ -1,0 +1,92 @@
+{
+  "agent_name": "SOTA Benchmark Data Collection Agent",
+  "timezone": "Asia/Seoul",
+  "update_basis_time_kst": "06:00",
+  "review_policy": {
+    "auto_apply_verified": true,
+    "auto_apply_min_confidence": 0.92,
+    "allow_new_models": true,
+    "allow_new_benchmarks": false,
+    "require_source_url": true,
+    "require_evidence_hash": true,
+    "prefer_newer_capture": true,
+    "reject_without_numeric_score": true
+  },
+  "paths": {
+    "dashboard_data": "site/data/dashboard-data.json",
+    "scores_export": "site/data/scores.json",
+    "changelog": "site/data/changelog.json",
+    "snapshots": "site/data/snapshots.json",
+    "local_status": "site/data/local-update-status.json",
+    "report_latest_agent": "agent/reports/ai_agent_update_latest.html",
+    "report_latest_site": "site/ai_agent_update_latest.html",
+    "candidate_scores": "agent/state/candidate_scores.json",
+    "accepted_scores": "agent/state/accepted_scores.json",
+    "rejected_scores": "agent/state/rejected_scores.json",
+    "run_log": "agent/logs/ai_agent_run.log",
+    "cache_dir": "agent/cache",
+    "backup_dir": "agent/backups"
+  },
+  "benchmark_defaults": {
+    "default_min": 0,
+    "default_max": 100,
+    "default_lower_better": false
+  },
+  "sources": [
+    {
+      "id": "upstream_sota_dashboard_json",
+      "enabled": true,
+      "type": "dashboard_json_probe",
+      "trust": 0.95,
+      "description": "Probe the public SOTA dashboard data JSON. This is the safest automatic source because it follows the upstream dashboard schema when available.",
+      "urls": [
+        "https://hollobit.github.io/SOTA/data/dashboard-data.json",
+        "https://hollobit.github.io/SOTA/data/scores.json",
+        "https://raw.githubusercontent.com/hollobit/SOTA/gh-pages/data/dashboard-data.json",
+        "https://raw.githubusercontent.com/hollobit/SOTA/gh-pages/data/scores.json",
+        "https://raw.githubusercontent.com/hollobit/SOTA/main/data/dashboard-data.json",
+        "https://raw.githubusercontent.com/hollobit/SOTA/main/data/scores.json"
+      ]
+    },
+    {
+      "id": "manual_verified_csv",
+      "enabled": true,
+      "type": "local_csv",
+      "trust": 0.99,
+      "description": "Human-verified fallback. Add rows to agent/manual_ingest/verified_scores.csv. The agent will validate and merge them with source attribution.",
+      "path": "agent/manual_ingest/verified_scores.csv"
+    },
+    {
+      "id": "generic_json_endpoint_example",
+      "enabled": false,
+      "type": "json_endpoint",
+      "trust": 0.90,
+      "description": "Template for official benchmark JSON endpoints. Enable only after setting a real official URL and field mapping.",
+      "url": "https://example.org/leaderboard.json",
+      "rows_path": "results",
+      "field_map": {
+        "model_name": "model",
+        "benchmark_id": "benchmark_id",
+        "benchmark_name": "benchmark",
+        "score": "score",
+        "source_url": "source_url",
+        "source_title": "source_title",
+        "evidence_text": "evidence"
+      }
+    },
+    {
+      "id": "generic_html_table_example",
+      "enabled": false,
+      "type": "html_table",
+      "trust": 0.84,
+      "description": "Template for official HTML leaderboard tables. Enable only for pages where the score table is stable and publicly accessible.",
+      "url": "https://example.org/leaderboard",
+      "benchmark_id": "example_benchmark",
+      "benchmark_name": "Example Benchmark",
+      "column_aliases": {
+        "model_name": ["model", "model name", "system"],
+        "score": ["score", "accuracy", "pass@1", "success rate"]
+      }
+    }
+  ]
+}

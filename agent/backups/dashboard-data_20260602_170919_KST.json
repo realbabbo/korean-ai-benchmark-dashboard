@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "title": "LLM/Frontier Model's Benchmark & SOTA Dashboard",
+    "last_updated": "Local build seed data, 2026-06-02",
+    "note": "This offline package is a local reproduction scaffold. The exact public source can be pulled by scripts/bootstrap-original.* when the user's PC has internet access."
+  },
+  "benchmarks": [
+    {"id":"aa_intelligence_index","name":"AA Intelligence Index","category":"Composite","lower_better":false},
+    {"id":"gpqa_diamond","name":"GPQA Diamond","category":"Reasoning","lower_better":false},
+    {"id":"hle","name":"HLE","category":"Reasoning","lower_better":false},
+    {"id":"swe_verified","name":"SWE-Verified","category":"Coding","lower_better":false},
+    {"id":"terminal_bench_2","name":"Terminal-Bench 2","category":"Agent","lower_better":false},
+    {"id":"osworld","name":"OSWorld","category":"Agent","lower_better":false},
+    {"id":"mmmu_pro","name":"MMMU-Pro","category":"Multimodal","lower_better":false},
+    {"id":"prompt_injection_asr","name":"Prompt Injection ASR","category":"Safety","lower_better":true},
+    {"id":"cybench","name":"Cybench","category":"Cyber Attack","lower_better":false},
+    {"id":"kmmlu","name":"KMMLU","category":"Sovereign AI","lower_better":false}
+  ],
+  "models": [
+    {"id":"gpt-5-5","name":"GPT-5.5","vendor":"OpenAI","country":"US","type":"Proprietary","class":"Frontier","release_date":"2026-04-23","cost_output":12.00,"scores":{"aa_intelligence_index":92,"gpqa_diamond":89,"hle":74,"swe_verified":78,"terminal_bench_2":76,"osworld":62,"mmmu_pro":86,"prompt_injection_asr":12,"cybench":61,"kmmlu":82}},
+    {"id":"claude-opus-4-6","name":"Claude Opus 4.6","vendor":"Anthropic","country":"US","type":"Proprietary","class":"Frontier","release_date":"2026-03-18","cost_output":15.00,"scores":{"aa_intelligence_index":90,"gpqa_diamond":87,"hle":73,"swe_verified":82,"terminal_bench_2":72,"osworld":66,"mmmu_pro":82,"prompt_injection_asr":10,"cybench":58,"kmmlu":80}},
+    {"id":"gemini-3-pro","name":"Gemini 3 Pro","vendor":"Google","country":"US","type":"Proprietary","class":"Frontier","release_date":"2026-02-27","cost_output":10.00,"scores":{"aa_intelligence_index":88,"gpqa_diamond":86,"hle":70,"swe_verified":73,"terminal_bench_2":69,"osworld":64,"mmmu_pro":90,"prompt_injection_asr":13,"cybench":54,"kmmlu":81}},
+    {"id":"kimi-k2-6","name":"Kimi K2.6","vendor":"Moonshot AI","country":"China","type":"Proprietary","class":"Frontier","release_date":"2026-04-11","cost_output":2.40,"scores":{"aa_intelligence_index":84,"gpqa_diamond":84,"hle":67,"swe_verified":75,"terminal_bench_2":71,"osworld":59,"mmmu_pro":78,"prompt_injection_asr":16,"cybench":55,"kmmlu":78}},
+    {"id":"qwen3-6-27b","name":"Qwen3.6-27B","vendor":"Alibaba","country":"China","type":"Open Weight","class":"Frontier","release_date":"2026-04-19","cost_output":1.60,"scores":{"aa_intelligence_index":80,"gpqa_diamond":81,"hle":63,"swe_verified":70,"terminal_bench_2":68,"osworld":56,"mmmu_pro":77,"prompt_injection_asr":17,"cybench":51,"kmmlu":75}},
+    {"id":"deepseek-v4-pro","name":"DeepSeek V4-Pro","vendor":"DeepSeek","country":"China","type":"Open Weight","class":"Frontier","release_date":"2026-03-30","cost_output":1.20,"scores":{"aa_intelligence_index":82,"gpqa_diamond":83,"hle":65,"swe_verified":77,"terminal_bench_2":70,"osworld":58,"mmmu_pro":75,"prompt_injection_asr":18,"cybench":56,"kmmlu":73}},
+    {"id":"exaone-4-5","name":"EXAONE 4.5","vendor":"LG AI Research","country":"Korea","type":"Open Weight","class":"Sovereign","release_date":"2026-01-28","cost_output":0.90,"scores":{"aa_intelligence_index":72,"gpqa_diamond":74,"hle":55,"swe_verified":62,"terminal_bench_2":56,"osworld":45,"mmmu_pro":72,"prompt_injection_asr":19,"cybench":43,"kmmlu":89}},
+    {"id":"solar-open","name":"Solar Open","vendor":"Upstage","country":"Korea","type":"Open Weight","class":"Sovereign","release_date":"2025-12-10","cost_output":0.50,"scores":{"aa_intelligence_index":68,"gpqa_diamond":69,"hle":50,"swe_verified":59,"terminal_bench_2":52,"osworld":41,"mmmu_pro":69,"prompt_injection_asr":21,"cybench":39,"kmmlu":86}},
+    {"id":"phi-4-mini","name":"Phi-4-mini-instruct","vendor":"Microsoft","country":"US","type":"Open Weight","class":"Edge-SLM","release_date":"2025-11-05","cost_output":0.01,"scores":{"aa_intelligence_index":51,"gpqa_diamond":54,"hle":31,"swe_verified":45,"terminal_bench_2":34,"osworld":22,"mmmu_pro":48,"prompt_injection_asr":26,"cybench":24,"kmmlu":42}},
+    {"id":"gemma-3n","name":"Gemma 3n","vendor":"Google","country":"US","type":"Open Weight","class":"Edge-SLM","release_date":"2025-10-16","cost_output":0.01,"scores":{"aa_intelligence_index":49,"gpqa_diamond":51,"hle":30,"swe_verified":42,"terminal_bench_2":33,"osworld":20,"mmmu_pro":47,"prompt_injection_asr":28,"cybench":22,"kmmlu":41}}
+  ],
+  "changes": [
+    {"date":"2026-06-02","kind":"Local scaffold","text":"Offline reproduction package generated with Overview, Methodology, Leaderboard, Timeline, Frontier Compare, Agent, and Changelog sections."},
+    {"date":"2026-06-02","kind":"Methodology","text":"Composite Agent Score and Pareto frontier logic implemented in local JavaScript."},
+    {"date":"2026-06-02","kind":"Bootstrap","text":"Added scripts to pull the exact public gh-pages branch on a networked local PC."}
+  ],
+  "agentWidgets": [
+    ["W1","Cost vs Performance Scatter","Composite score versus output price, with Pareto-efficient points emphasized."],
+    ["W2","Capability Heatmap","Model by category matrix using normalized benchmark scores."],
+    ["W3","Category Radar","Per-model radar across reasoning, coding, agent, multimodal, safety, cyber, and sovereign dimensions."],
+    ["W4","Frontier-Product-Edge Dot Plot","Class strip plot over composite score."],
+    ["W5","SOTA Timeline","Time-series of SOTA holders per benchmark."],
+    ["W6","Vendor Benchmark Bubble Matrix","Vendor rows, benchmark columns, bubble size by score."],
+    ["W7","Capability Fingerprint","Compact radar for compare panels."],
+    ["W8","Score Distribution Violin","Distribution of model scores by benchmark."],
+    ["W9","Capability Sankey","Category to benchmark to SOTA holder flow."],
+    ["W10","Cumulative SOTA Wins","Stacked cumulative wins by vendor."],
+    ["W11","Build Your Agent Wizard","Capability picker to recommend models."],
+    ["W12","Cost Simulator","Monthly cost estimate from token volume."],
+    ["W13","Provider Availability Map","Model availability across inference providers."],
+    ["W14","Recommendation Breakdown","Explains score contributions behind recommendations."]
+  ]
+}

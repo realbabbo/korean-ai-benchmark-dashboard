@@ -1,0 +1,10 @@
+{
+  "status": "ok",
+  "last_run_at_kst": "2026-06-02 17:09:34 KST",
+  "update_basis_time_kst": "06:00",
+  "agent": "SOTA Benchmark Data Collection Agent",
+  "accepted_candidates": 0,
+  "rejected_candidates": 0,
+  "applied_changes": 0,
+  "latest_report": "ai_agent_update_latest.html"
+}
